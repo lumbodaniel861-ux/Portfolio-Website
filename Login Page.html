@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login Page</title>
+    </head>
+    <body>
+        <h1>Login</h1>
+        <form id="loginForm" novalidate>
+            <label for="username">Username:</label>
+            <input type="text" id="username" name="username" placeholder="admin" required>
+            <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" placeholder="password" required>
+            <br><br>
+            <button type="submit" id="loginBtn">Login</button>
+            <p id="loginError" style="color: red; margin-top: px;"></p>
+        </form>
+        <script>
+            const loginBtn = document.getElementById('loginBtn');
+            let attempts = 0;
+            const maxAttempts = 3;
+            const loginForm = document.getElementById('loginForm');
+            addEventListener("submit", function(event) {
+                event.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                const isValid = username === "admin" && password === "password";
+
+                if (isValid) {
+                    document.getElementById('loginError').style.color = "green";
+                    document.getElementById('loginError').textContent = "Login successful!";
+                    attempts = 0;
+                return;
+                }
+
+                attempts++;
+                const remainingAttempts = maxAttempts - attempts;
+                if (remainingAttempts > 0) {
+                    loginError.innerHTML = `Invalid Credentials.<br>Attempts left: ${remainingAttempts}`;
+                } else {
+                    loginError.textContent = "You have exceeded the maximum number of attempts. Please try again later.";
+                    loginBtn.remove ();
+                }   
+            });
+        </script>
+    </body>
+</html>
